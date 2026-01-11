@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PHARMA AI - Official</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --grad-blue: linear-gradient(135deg, #00f2ff 0%, #0070ff 100%);
+            --grad-purple: linear-gradient(135deg, #bc13fe 0%, #7000ff 100%);
+            --bg: #000000;
+            --glass-blue: linear-gradient(180deg, rgba(0, 242, 255, 0.15) 0%, rgba(0, 112, 255, 0.05) 100%);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; border-radius: 40px; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            margin: 0; background: var(--bg); color: #fff; 
+            display: flex; justify-content: center; min-height: 100vh;
+        }
+        
+        .app-shell { width: 100%; max-width: 600px; padding: 20px; text-align: center; }
+
+        .logo-main { 
+            font-size: clamp(3rem, 15vw, 5rem); 
+            font-weight: 800; 
+            background: var(--grad-blue); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            letter-spacing: -3px; line-height: 0.9; margin: 10px 0;
+        }
+        .logo-description { font-size: 0.95rem; color: #777; margin-bottom: 30px; font-weight: 500; }
+
+        .app-card { 
+            background: rgba(15, 15, 15, 0.6); border-radius: 40px; 
+            padding: 30px 20px; border: 1px solid rgba(255,255,255,0.05); 
+            margin-bottom: 25px; backdrop-filter: blur(20px);
+        }
+
+        .field-label { 
+            font-weight: 800; font-size: 1.1rem; color: #00f2ff; 
+            margin-bottom: 12px; display: block; text-transform: uppercase; text-align: left;
+        }
+        .field-app {
+            width: 100%; padding: 25px; background: #000; 
+            border: 3px solid #1a1a1a; border-radius: 30px;
+            color: #fff; font-size: 1.5rem; font-weight: 800; outline: none; 
+            transition: 0.4s; text-align: center;
+        }
+        .field-app:focus { border-color: #00f2ff; box-shadow: 0 0 30px rgba(0, 242, 255, 0.2); }
+
+        .action-grid { 
+            display: grid; grid-template-columns: 1fr 1fr; 
+            gap: 12px; margin-top: 20px;
+        }
+
+        .btn-app {
+            padding: 25px 10px; border-radius: 30px; border: 1px solid rgba(0, 242, 255, 0.2); 
+            background: var(--glass-blue); cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+            transition: 0.3s;
+        }
+        .btn-app:active { transform: scale(0.95); background: var(--grad-blue); }
+        .btn-app svg { width: 40px; height: 40px; fill: #00f2ff; pointer-events: none; }
+        .btn-label { 
+            font-size: 0.85rem; font-weight: 800; text-transform: uppercase; 
+            background: var(--grad-blue); -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; pointer-events: none;
+        }
+
+        .btn-ai-giant {
+            width: 100%; padding: 30px; border-radius: 30px; border: none; 
+            background: var(--grad-purple); color: #fff; 
+            font-size: 1.3rem; font-weight: 800; cursor: pointer; margin-top: 20px;
+        }
+
+        .btn-pharmacy { 
+            width: 100%; padding: 25px; background: transparent; border: 2px solid #333; 
+            border-radius: 30px; color: #fff; font-size: 1.1rem; font-weight: 800; cursor: pointer; 
+        }
+
+        .disclaimer-small {
+            margin-top: 20px; color: #555; font-weight: 600; font-size: 0.65rem;
+            text-transform: uppercase; line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <h1 class="logo-main">PHARMA AI</h1>
+    <p class="logo-description">Analisi clinica avanzata AI Real-Time.</p>
+
+    <div class="app-card">
+        <label class="field-label">🔍 Cerca Farmaco</label>
+        <input type="text" id="drugInput" class="field-app" placeholder="Esempio: Tachipirina">
+        
+        <div class="action-grid">
+            <button class="btn-app" onclick="triggerAI('DOSAGGIO E POSOLOGIA')">
+                <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                <span class="btn-label">Dosaggio</span>
+            </button>
+            <button class="btn-app" onclick="triggerAI('CHIMICA E PRINCIPIO ATTIVO')">
+                <svg viewBox="0 0 24 24"><path d="M20.8 18.4L15 5.4V3h-4v2.4L4.2 18.4c-.4.8.2 1.6 1 1.6h15.6c.8 0 1.4-.8 1-1.6z"/></svg>
+                <span class="btn-label">Chimica</span>
+            </button>
+            <button class="btn-app" onclick="triggerAI('MODALITÀ D\'USO E INDICAZIONI')">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span class="btn-label">Utilizzo</span>
+            </button>
+            <button class="btn-app" onclick="triggerAI('EFFETTI COLLATERALI')">
+                <svg viewBox="0 0 24 24"><path d="M12 2L1 21h22L12 2zm1 14h-2v-2h2v2zm0-4h-2V8h2v4z"/></svg>
+                <span class="btn-label">Effetti</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="app-card" style="border-color: rgba(188, 19, 254, 0.2);">
+        <label class="field-label" style="color: #bc13fe;">Analisi Malessere</label>
+        <input type="text" id="symptomInput" class="field-app" placeholder="Esempio: Mal di testa">
+        <button class="btn-ai-giant" onclick="triggerAI('SINTOMI')">Analizza con AI</button>
+    </div>
+
+    <button class="btn-pharmacy" onclick="window.open('https://www.google.it/maps/search/farmacie+di+turno')">📍 FARMACIE DI TURNO</button>
+    
+    <div class="disclaimer-small">
+        ATTENZIONE: DATI GENERATI DA AI. NON SOSTITUISCONO IL MEDICO.
+    </div>
+</div>
+
+<script type="importmap">
+{ "imports": { "@google/generative-ai": "https://esm.run/@google/generative-ai" } }
+</script>
+
+<script type="module">
+    import { GoogleGenerativeAI } from "@google/generative-ai";
+
+    const API_KEY = "AIzaSyBNY7T4qyDopYotolpaQY9QjQXgLOGvW_Q";
+    const genAI = new GoogleGenerativeAI(API_KEY);
+
+    // Esponiamo la funzione al window per renderla accessibile dai pulsanti HTML
+    window.triggerAI = async function(tipo) {
+        const drug = document.getElementById('drugInput').value.trim();
+        const symptom = document.getElementById('symptomInput').value.trim();
+        const target = (tipo === 'SINTOMI') ? symptom : drug;
+
+        if(!target) { alert("Per favore, inserisci un nome o un sintomo."); return; }
+
+        const newWin = window.open("", "_blank");
+        if (!newWin) { alert("Sblocca i pop-up per vedere il report AI!"); return; }
+
+        newWin.document.write(`
+            <html><head><title>Report AI - ${target}</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;800&display=swap" rel="stylesheet">
+            <style>
+                body { background:#000; color:#ccc; font-family:'Plus Jakarta Sans', sans-serif; padding:20px; line-height:1.6; }
+                .box { border:1px solid #1a1a1a; padding:25px; border-radius:30px; background:#0d0d0d; box-shadow: 0 20px 40px rgba(0,0,0,0.5); margin-top:20px; }
+                h1 { background:linear-gradient(135deg, #00f2ff, #0070ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-size:2rem; letter-spacing:-1px; margin:0; }
+                .loader { color:#00f2ff; font-weight:800; text-align:center; margin-top:80px; text-transform:uppercase; letter-spacing:2px; font-size:1.2rem; }
+            </style></head>
+            <body><div id="L" class="loader">Analisi AI in corso...</div><div id="M" style="display:none" class="box"><h1>${target.toUpperCase()}</h1><p id="R"></p></div></body></html>
+        `);
+
+        try {
+            const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+            const prompt = "Agisci come un esperto medico. Fornisci un report professionale su " + tipo + " per " + target + " in italiano. Usa i grassetti per i termini importanti.";
+            
+            const result = await model.generateContent(prompt);
+            const response = await result.response;
+            const text = response.text().replace(/\n/g, "<br>").replace(/\*\*(.*?)\*\*/g, "<b>$1</b>");
+            
+            newWin.document.getElementById('L').style.display = 'none';
+            newWin.document.getElementById('M').style.display = 'block';
+            newWin.document.getElementById('R').innerHTML = text;
+        } catch (e) {
+            newWin.document.getElementById('L').innerHTML = "ERRORE: Chiave API non valida o traffico saturato.";
+            console.error(e);
+        }
+    }
+</script>
+</body>
+</html>
